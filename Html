@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Δημιουργία Φόρμας</title>
+    <style>
+        /* CSS κώδικας για τη μπάρα φόρτωσης */
+        .loader {
+            width: 120px;
+            height: 120px;
+            border: 10px solid #3498db;
+            border-radius: 50%;
+            position: relative;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+
+        .loader::before {
+            content: "";
+            position: absolute;
+            border: 10px solid transparent;
+            border-top-color: #f3f3f3;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            top: 5px;
+            left: 5px;
+            animation: spin 1.5s linear infinite;
+        }
+
+        .loader-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader"></div>
+    <div class="loader-text">Loading</div>
+
+    <h2>Φόρμα Υποβολής Δεδομένων</h2>
+    <form action="process_form.php" method="post">
+        <label for="name">Ονοματεπώνυμο:</label><br>
+        <input type="text" id="name" name="name"><br>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email"><br>
+        <label for="phone">Τηλέφωνο:</label><br>
+        <input type="tel" id="phone" name="phone"><br>
+        <input type="submit" value="Υποβολή"><br>
+        <label for="post">Σχόλιο:</label><br>
+        <input type="text" id="post" name="post"><br>
+    </form>
+</body>
+</html>
